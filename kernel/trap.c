@@ -6,6 +6,8 @@
 #include "proc.h"
 #include "defs.h"
 
+#include "timer.h"
+
 struct spinlock tickslock;
 uint ticks;
 
@@ -177,6 +179,8 @@ clockintr()
   // the interrupt request. 1000000 is about a tenth
   // of a second.
   w_stimecmp(r_time() + 1000000);
+
+  timer_irq_handler(0, NULL);
 }
 
 // check if it's an external interrupt or software interrupt,

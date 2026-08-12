@@ -3,6 +3,9 @@
 
 #include <sys/time.h>
 
+extern void
+timer_irq_handler(unsigned int irq, void *arg);
+
 extern int
 timer_register(struct timeval interval, void (*handler)(void));
 
