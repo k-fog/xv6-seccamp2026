@@ -29,6 +29,7 @@ OBJS = \
   $K/pipe.o \
   $K/exec.o \
   $K/sysfile.o \
+  $K/syssocket.o \
   $K/kernelvec.o \
   $K/plic.o \
   $K/rtc.o \

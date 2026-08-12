@@ -103,33 +103,41 @@ extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
+extern uint64 sys_socket(void);
+extern uint64 sys_bind(void);
+extern uint64 sys_recvfrom(void);
+extern uint64 sys_sendto(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
 static uint64 (*syscalls[])(void) = {
   // clang-format off
-  [SYS_fork]    sys_fork,
-  [SYS_exit]    sys_exit,
-  [SYS_wait]    sys_wait,
-  [SYS_pipe]    sys_pipe,
-  [SYS_read]    sys_read,
-  [SYS_kill]    sys_kill,
-  [SYS_exec]    sys_exec,
-  [SYS_fstat]   sys_fstat,
-  [SYS_chdir]   sys_chdir,
-  [SYS_dup]     sys_dup,
-  [SYS_getpid]  sys_getpid,
-  [SYS_sbrk]    sys_sbrk,
-  [SYS_pause]   sys_pause,
-  [SYS_uptime]  sys_uptime,
-  [SYS_open]    sys_open,
-  [SYS_write]   sys_write,
-  [SYS_mknod]   sys_mknod,
-  [SYS_unlink]  sys_unlink,
-  [SYS_link]    sys_link,
-  [SYS_mkdir]   sys_mkdir,
-  [SYS_close]   sys_close,
-  [SYS_sync]    sys_sync,
+  [SYS_fork]     sys_fork,
+  [SYS_exit]     sys_exit,
+  [SYS_wait]     sys_wait,
+  [SYS_pipe]     sys_pipe,
+  [SYS_read]     sys_read,
+  [SYS_kill]     sys_kill,
+  [SYS_exec]     sys_exec,
+  [SYS_fstat]    sys_fstat,
+  [SYS_chdir]    sys_chdir,
+  [SYS_dup]      sys_dup,
+  [SYS_getpid]   sys_getpid,
+  [SYS_sbrk]     sys_sbrk,
+  [SYS_pause]    sys_pause,
+  [SYS_uptime]   sys_uptime,
+  [SYS_open]     sys_open,
+  [SYS_write]    sys_write,
+  [SYS_mknod]    sys_mknod,
+  [SYS_unlink]   sys_unlink,
+  [SYS_link]     sys_link,
+  [SYS_mkdir]    sys_mkdir,
+  [SYS_close]    sys_close,
+  [SYS_sync]     sys_sync,
+  [SYS_socket]   sys_socket,
+  [SYS_bind]     sys_bind,
+  [SYS_recvfrom] sys_recvfrom,
+  [SYS_sendto]   sys_sendto,
   // clang-format on
 };
 
