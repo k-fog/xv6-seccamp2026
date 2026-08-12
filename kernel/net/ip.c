@@ -5,7 +5,7 @@
 #include <string.h>
 #include <sys/types.h>
 
-// #include "arp.h"
+#include "arp.h"
 #include "platform.h"
 
 #include "util.h"
@@ -406,12 +406,10 @@ ip_output_device(struct ip_iface *iface, const uint8_t *data, size_t len, ip_add
         if (target == iface->broadcast || target == IP_ADDR_BROADCAST) {
             memcpy(hwaddr, NET_IFACE(iface)->dev->broadcast, NET_IFACE(iface)->dev->alen);
         } else {
-            (void)ret;
-            return -1;
-            // ret = arp_resolve(NET_IFACE(iface), target, hwaddr);
-            // if (ret != ARP_RESOLVE_FOUND) {
-            //     return ret;
-            // }
+            ret = arp_resolve(NET_IFACE(iface), target, hwaddr);
+            if (ret != ARP_RESOLVE_FOUND) {
+                return ret;
+            }
         }
     }
     return net_device_output(NET_IFACE(iface)->dev, NET_PROTOCOL_TYPE_IP, data, len, hwaddr);
