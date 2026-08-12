@@ -42,6 +42,7 @@ OBJS = \
   $N/icmp.o \
   $N/udp.o \
   $N/tcp.o \
+  $N/sock.o \
   $P/platform.o \
   $P/intr.o \
   $P/timer.o \
