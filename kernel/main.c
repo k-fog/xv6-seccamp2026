@@ -42,6 +42,7 @@ main()
     virtio_disk_init(); // emulated hard disk
     printdate();
     net_init();         // network stack
+    virtio_net_init();  // emulated network card
     net_run();          // start networking
     userinit();         // first user process
 
